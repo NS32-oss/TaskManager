@@ -1,0 +1,422 @@
+{
+  "info": {
+    "_postman_id": "abc123def456",
+    "name": "Task Management API",
+    "description": "Complete REST API documentation for Task Management System with authentication and RBAC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"USER\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Register a new user account"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"USER\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "register"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User registered successfully\",\n  \"data\": {\n    \"user\": {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\",\n      \"role\": \"USER\",\n      \"createdAt\": \"2024-01-10T10:00:00.000Z\",\n      \"updatedAt\": \"2024-01-10T10:00:00.000Z\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NWExYjJjM2Q0ZTVmNmc3aDhpOWowazEiLCJyb2xlIjoiVVNFUiIsImlhdCI6MTcwNDg4Nzc2NywiZXhwIjoxNzA0ODkxMzY3fQ.xxxx\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login with email and password to get JWT token"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"user\": {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n      \"name\": \"Test User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"USER\",\n      \"createdAt\": \"2024-01-10T09:00:00.000Z\",\n      \"updatedAt\": \"2024-01-10T09:00:00.000Z\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NWExYjJjM2Q0ZTVmNmc3aDhpOWowazEiLCJyb2xlIjoiVVNFUiIsImlhdCI6MTcwNDg4Nzc2NywiZXhwIjoxNzA0ODkxMzY3fQ.xxxx\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete REST API\",\n  \"description\": \"Build a complete REST API with authentication and CRUD operations\",\n  \"status\": \"IN_PROGRESS\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": ["{{base_url}}"],
+              "path": ["tasks"]
+            },
+            "description": "Create a new task for authenticated user"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Task created successfully\",\n  \"data\": {\n    \"_id\": \"65a1b2c3d4e5f6g7h8i9j1l2\",\n    \"title\": \"Complete REST API\",\n    \"description\": \"Build a complete REST API with authentication and CRUD operations\",\n    \"status\": \"IN_PROGRESS\",\n    \"user\": {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n      \"name\": \"Test User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"USER\"\n    },\n    \"createdAt\": \"2024-01-10T10:15:00.000Z\",\n    \"updatedAt\": \"2024-01-10T10:15:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": ["{{base_url}}"],
+              "path": ["tasks"]
+            },
+            "description": "Get all tasks (user gets own, admin gets all)"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tasks retrieved successfully\",\n  \"data\": [\n    {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j1l2\",\n      \"title\": \"Complete REST API\",\n      \"description\": \"Build a complete REST API\",\n      \"status\": \"IN_PROGRESS\",\n      \"user\": {\n        \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n        \"name\": \"Test User\",\n        \"email\": \"user@example.com\",\n        \"role\": \"USER\"\n      },\n      \"createdAt\": \"2024-01-10T10:15:00.000Z\",\n      \"updatedAt\": \"2024-01-10T10:15:00.000Z\"\n    },\n    {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j2m3\",\n      \"title\": \"Build Frontend\",\n      \"description\": \"Create React frontend\",\n      \"status\": \"PENDING\",\n      \"user\": {\n        \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n        \"name\": \"Test User\",\n        \"email\": \"user@example.com\",\n        \"role\": \"USER\"\n      },\n      \"createdAt\": \"2024-01-10T10:10:00.000Z\",\n      \"updatedAt\": \"2024-01-10T10:10:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Task",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/65a1b2c3d4e5f6g7h8i9j1l2",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "65a1b2c3d4e5f6g7h8i9j1l2"]
+            },
+            "description": "Get a specific task by ID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Task retrieved successfully\",\n  \"data\": {\n    \"_id\": \"65a1b2c3d4e5f6g7h8i9j1l2\",\n    \"title\": \"Complete REST API\",\n    \"description\": \"Build a complete REST API with authentication and CRUD operations\",\n    \"status\": \"IN_PROGRESS\",\n    \"user\": {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n      \"name\": \"Test User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"USER\"\n    },\n    \"createdAt\": \"2024-01-10T10:15:00.000Z\",\n    \"updatedAt\": \"2024-01-10T10:15:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete REST API (Updated)\",\n  \"description\": \"Build a complete REST API with authentication\",\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/65a1b2c3d4e5f6g7h8i9j1l2",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "65a1b2c3d4e5f6g7h8i9j1l2"]
+            },
+            "description": "Update a specific task"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Task updated successfully\",\n  \"data\": {\n    \"_id\": \"65a1b2c3d4e5f6g7h8i9j1l2\",\n    \"title\": \"Complete REST API (Updated)\",\n    \"description\": \"Build a complete REST API with authentication\",\n    \"status\": \"COMPLETED\",\n    \"user\": {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n      \"name\": \"Test User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"USER\"\n    },\n    \"createdAt\": \"2024-01-10T10:15:00.000Z\",\n    \"updatedAt\": \"2024-01-10T10:20:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/65a1b2c3d4e5f6g7h8i9j1l2",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "65a1b2c3d4e5f6g7h8i9j1l2"]
+            },
+            "description": "Delete a specific task"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Task deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users (Admin Only)",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "Get all users (Admin only)"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Users retrieved successfully\",\n  \"data\": [\n    {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n      \"name\": \"Test User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"USER\",\n      \"createdAt\": \"2024-01-10T09:00:00.000Z\",\n      \"updatedAt\": \"2024-01-10T09:00:00.000Z\"\n    },\n    {\n      \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k2\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"role\": \"ADMIN\",\n      \"createdAt\": \"2024-01-09T08:00:00.000Z\",\n      \"updatedAt\": \"2024-01-09T08:00:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/65a1b2c3d4e5f6g7h8i9j0k1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "65a1b2c3d4e5f6g7h8i9j0k1"]
+            },
+            "description": "Get specific user by ID (Admin only)"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User retrieved successfully\",\n  \"data\": {\n    \"_id\": \"65a1b2c3d4e5f6g7h8i9j0k1\",\n    \"name\": \"Test User\",\n    \"email\": \"user@example.com\",\n    \"role\": \"USER\",\n    \"createdAt\": \"2024-01-10T09:00:00.000Z\",\n    \"updatedAt\": \"2024-01-10T09:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/65a1b2c3d4e5f6g7h8i9j0k1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "65a1b2c3d4e5f6g7h8i9j0k1"]
+            },
+            "description": "Delete a user (Admin only)"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
